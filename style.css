@@ -1,0 +1,110 @@
+/* SETUP BACKGROUND & LAYOUT */
+body {
+    margin: 0;
+    height: 100vh;
+    background-color: #00C4B4; /* Warna Teal */
+    background-image: radial-gradient(#ffffff 2px, transparent 2px); /* Pola titik */
+    background-size: 40px 40px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* MENGGANTI FONT FAMILIY KE FREDOKA */
+    font-family: 'Fredoka', sans-serif; 
+    overflow: hidden;
+    position: relative;
+}
+
+/* TEKS HEADER */
+h1 {
+    /* Ukuran font diperbesar sedikit agar lebih menonjol */
+    font-size: 2.5rem; 
+    color: #1a1a1a;
+    margin-bottom: 50px;
+    font-weight: 600; /* Membuat lebih tebal */
+    z-index: 10;
+    pointer-events: none;
+    user-select: none; 
+    /* Menambahkan sedikit bayangan teks agar lebih pop-up */
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+}
+
+/* --- STRUKTUR TOMBOL BARU --- */
+
+/* Container pembungkus agar base dan tombol tetap di tengah */
+.btn-container {
+    position: relative;
+    width: 180px; /* Lebar total area tombol */
+    height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+/* BASE/TATAKAN ABU-ABU (ELEMEN BARU) */
+.button-base {
+    position: absolute;
+    width: 180px; /* Lebih lebar dari tombol merah */
+    height: 180px;
+    background-color: #bdc3c7; /* Warna abu-abu terang */
+    border-radius: 50%;
+    /* Memberikan efek cincin dengan border tebal */
+    border: 6px solid #95a5a6; /* Warna abu-abu lebih gelap untuk pinggiran */
+    box-sizing: border-box;
+    /* Bayangan ke lantai */
+    box-shadow: 0 20px 30px rgba(0,0,0,0.3); 
+    z-index: 1; /* Posisi di belakang tombol merah */
+}
+
+/* TOMBOL MERAH (YANG DITEKAN) */
+.push-button {
+    width: 150px;
+    height: 150px;
+    background-color: #FF4D6D;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    outline: none;
+    position: relative;
+    z-index: 2; /* Posisi di depan base */
+    
+    /* Efek 3D sisi tombol merah */
+    box-shadow: 0 12px 0 #C92A48; 
+    
+    transition: all 0.1s ease;
+    /* Posisi awal sedikit diangkat agar terlihat menonjol dari base */
+    top: -6px; 
+}
+
+/* Efek saat tombol ditekan (Active) */
+.push-button:active {
+    /* Bayangan 3D hilang */
+    box-shadow: 0 0 0 #C92A48;
+    /* Tombol turun ke bawah, masuk ke dalam base */
+    top: 6px; 
+}
+
+
+/* --- ANIMASI GAMBAR MIKU (Tetap sama, dengan fix posisi kiri) --- */
+.miku-img {
+    position: absolute;
+    width: 150px;
+    height: auto;
+    z-index: 1; 
+    pointer-events: none;
+    /* PENTING: Paksa sembunyi di kiri luar layar sejak awal */
+    left: -300px; 
+}
+
+/* Keyframes: Gerak Kiri ke Kanan */
+@keyframes slideRight {
+    0% { left: -300px; transform: scaleX(1); }
+    100% { left: 100vw; transform: scaleX(1); }
+}
+
+/* Keyframes: Gerak Kanan ke Kiri */
+@keyframes slideLeft {
+    0% { left: 100vw; transform: scaleX(-1); }
+    100% { left: -300px; transform: scaleX(-1); }
+}
